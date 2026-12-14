@@ -1,0 +1,1525 @@
+:root {
+    --vice-bg: #08070d;
+    --vice-panel: #12111c;
+    --vice-border: #29243d;
+    --vice-pink: #f455cb;
+    --vice-purple: #a855f7;
+    --vice-blue: #547bff;
+    --vice-text: #f5f2ff;
+    --vice-muted: #a29ab7;
+    --vice-green: #35dfa1;
+    --vice-red: #f16b91;
+
+    --bg: var(--vice-bg);
+    --panel: var(--vice-panel);
+    --line: var(--vice-border);
+    --tx: var(--vice-text);
+    --mut: var(--vice-muted);
+    --acc: var(--vice-purple);
+    --ok: var(--vice-green);
+    --bad: var(--vice-red);
+
+    color-scheme: dark;
+}
+
+body {
+    background: var(--vice-bg) !important;
+    color: var(--vice-text);
+}
+
+.workspace-panel,
+.inspector-card,
+.security-check {
+    background: var(--vice-panel) !important;
+    border: 1px solid var(--vice-border) !important;
+    border-radius: 14px;
+    backdrop-filter: none !important;
+    box-shadow:
+        0 12px 28px -16px rgba(84,123,255,.48),
+        0 5px 20px rgba(0,0,0,.3);
+}
+
+.nav-item {
+    border-radius: 10px !important;
+    transition: background .18s ease,
+                box-shadow .18s ease,
+                transform .18s ease;
+}
+
+.nav-item:hover {
+    background: #20152e !important;
+    transform: translateY(-1px);
+}
+
+.nav-item.active {
+    background: linear-gradient(
+        120deg, #35216c, #652a8a
+    ) !important;
+    color: #fff !important;
+    box-shadow:
+        0 9px 24px -8px rgba(168,85,247,.65);
+}
+
+input, select, textarea {
+    background: #100e19 !important;
+    border-color: #342c48 !important;
+    color: var(--vice-text) !important;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--vice-purple);
+    outline-offset: 2px;
+    box-shadow: 0 6px 20px rgba(168,85,247,.18);
+}
+
+button {
+    transition: background .18s ease,
+                border-color .18s ease,
+                box-shadow .18s ease;
+}
+
+button:hover {
+    border-color: var(--vice-purple);
+}
+
+#page-title {
+    color: var(--vice-text) !important;
+    font-weight: 800;
+    letter-spacing: -.035em;
+}
+
+#page-description,
+.panel-subtitle,
+.inspector-muted {
+    color: var(--vice-muted) !important;
+}
+
+.up {
+    color: var(--vice-green) !important;
+    text-shadow: 0 3px 14px rgba(53,223,161,.25);
+}
+
+.dn {
+    color: var(--vice-red) !important;
+    text-shadow: 0 3px 14px rgba(241,107,145,.25);
+}
+
+.sv-candle-chart {
+    background: #0b0a12;
+    border-radius: 10px;
+}
+
+::selection {
+    background: #71399b;
+    color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+    }
+}
+
+/* VICE EDITION BRANDING */
+
+.vice-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 165px;
+    padding: 18px 12px 28px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    background: radial-gradient(
+        ellipse at 50% 110%,
+        #251036 0%,
+        #08070d 65%
+    );
+}
+
+.vice-brand-center {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.vice-wordmark {
+    font-family: "Snell Roundhand",
+                 "Brush Script MT",
+                 cursive;
+    font-size: clamp(42px, 6vw, 86px);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.05;
+    color: #ffd4f4;
+    text-shadow:
+        0 0 4px #ff8cde,
+        0 0 12px #ff36c4,
+        0 0 30px #d91c9f;
+}
+
+.vice-creator {
+    margin-top: 12px;
+    color: #f5e9ff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 5px;
+}
+
+.vice-dedication {
+    color: #b9a1cb;
+    font-size: 11px;
+    font-style: italic;
+    letter-spacing: .8px;
+    max-width: 620px;
+    margin: 10px auto 0;
+}
+
+.vice-decoration {
+    position: absolute;
+    left: 5%;
+    bottom: 12px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.vice-decoration.vice-right {
+    left: auto;
+    right: 5%;
+}
+
+.vice-palm {
+    width: 76px;
+    height: 98px;
+    color: #bf77f5;
+    filter: drop-shadow(
+        0 3px 8px rgba(168,85,247,.28)
+    );
+}
+
+.vice-sunset {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: linear-gradient(
+        #ffb079,
+        #f455cb 65%,
+        #7928ad
+    );
+    mask-image: repeating-linear-gradient(
+        to bottom,
+        black 0 12px,
+        transparent 12px 16px
+    );
+    opacity: .8;
+}
+
+.vice-lightbar {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #547bff,
+        #ff55ce,
+        #fda8ee,
+        #a855f7,
+        #547bff,
+        transparent
+    );
+    box-shadow:
+        0 0 8px #d83fdb,
+        0 5px 25px rgba(168,85,247,.55);
+}
+
+@media (max-width: 760px) {
+    .vice-decoration {
+        opacity: .25;
+    }
+
+    .vice-sunset {
+        display: none;
+    }
+
+    .vice-creator {
+        letter-spacing: 3px;
+    }
+
+    .vice-dedication {
+        max-width: 280px;
+    }
+}
+
+
+/* VICE SIDEBAR */
+
+.vice-sidebar-brand {
+    text-align: center;
+    padding: 18px 8px 24px;
+}
+
+.vice-sidebar-palm {
+    width: 58px;
+    height: 54px;
+    color: #d37af7;
+    filter: drop-shadow(
+        0 4px 10px rgba(168,85,247,.30)
+    );
+}
+
+.vice-sidebar-v {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    line-height: 1;
+    color: #f3eaff;
+    text-shadow:
+        0 6px 22px rgba(168,85,247,.35);
+}
+
+.vice-sidebar-name {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-top: 13px;
+    color: #f5efff;
+}
+
+.vice-sidebar-divider {
+    width: 75%;
+    height: 1px;
+    margin: 17px auto 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #9862c1,
+        transparent
+    );
+}
+
+.sidebar {
+    background: #0d0c16 !important;
+    border-color: #231c34 !important;
+    backdrop-filter: none !important;
+}
+
+#navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+#navigation .nav-item {
+    min-height: 43px;
+    padding: 11px 14px;
+    border: 1px solid transparent;
+    color: #c7bfd6;
+}
+
+#navigation .nav-item.active {
+    background: linear-gradient(
+        120deg, #35216c, #652a8a
+    ) !important;
+    border-color: #7046a3;
+    box-shadow:
+        0 12px 28px -12px #884dff,
+        inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+#navigation .nav-item:hover {
+    color: #ffffff;
+    background-color: #20152e;
+}
+
+
+/* VICE BRAND REFINEMENT */
+
+.vice-wordmark {
+    font-family: "Neonderthaw", cursive !important;
+    font-style: normal !important;
+    font-weight: 400 !important;
+    font-size: clamp(48px, 7vw, 98px);
+    color: #ffe1f7;
+    text-shadow:
+        0 0 3px #ffffff,
+        0 0 8px #ff65d3,
+        0 0 18px #ff36bd,
+        0 0 35px rgba(255,54,189,.55);
+}
+
+.vice-banner {
+    min-height: 185px;
+    padding-bottom: 32px;
+}
+
+.vice-dedication {
+    max-width: 440px;
+    line-height: 1.5;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.vice-decoration {
+    left: 3%;
+    gap: 12px;
+}
+
+.vice-decoration.vice-right {
+    right: 3%;
+}
+
+.vice-sunset {
+    width: 65px;
+    height: 65px;
+}
+
+.vice-palm {
+    width: 65px;
+    height: 85px;
+}
+
+.vice-sidebar-brand {
+    padding-top: 12px;
+    padding-bottom: 18px;
+}
+
+.vice-old-brand {
+    display: none !important;
+}
+
+@media (max-width: 1100px) {
+    .vice-sunset {
+        display: none;
+    }
+}
+
+/* VICE MATTE SURFACES */
+
+html, body {
+    background: #08070d !important;
+}
+
+main,
+.main-content,
+.workspace,
+.workspace-main,
+.app-main,
+#page-content {
+    background: transparent !important;
+}
+
+:root {
+    --vice-panel: #14121d;
+    --vice-border: #30253e;
+    --vice-muted: #b0a5c0;
+}
+
+.performer-card,
+.sv-token-card,
+.workspace-panel,
+.inspector-card,
+.security-check {
+    background: #14121d !important;
+    border: 1px solid #30253e !important;
+    border-radius: 13px;
+    backdrop-filter: none !important;
+
+    box-shadow:
+        0 16px 32px -20px rgba(136,67,255,.65),
+        0 5px 15px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.025)
+        !important;
+}
+
+.sv-token-card:hover {
+    border-color: #684183 !important;
+
+    box-shadow:
+        0 18px 35px -18px rgba(244,85,203,.45)
+        !important;
+}
+
+.inspector-grid > div {
+    background: #17131f !important;
+    border-color: #34273f !important;
+    box-shadow:
+        0 8px 20px -12px rgba(168,85,247,.45);
+}
+
+button.active,
+button.selected,
+button.on,
+button[aria-selected="true"] {
+    background: #39205c !important;
+    border-color: #7545a3 !important;
+    color: #f7ebff !important;
+
+    box-shadow:
+        0 8px 22px -10px rgba(168,85,247,.75);
+}
+
+table {
+    background: #100e17 !important;
+}
+
+th, td {
+    border-color: #292135 !important;
+}
+
+tbody tr:hover {
+    background: #21182d !important;
+}
+
+.section-label {
+    color: #c298ed !important;
+}
+
+.sv-candle-chart {
+    background: #0b0911 !important;
+}
+
+.up {
+    color: #35dfa1 !important;
+    text-shadow:
+        0 4px 16px rgba(53,223,161,.32);
+}
+
+.dn {
+    color: #f16b91 !important;
+    text-shadow:
+        0 4px 16px rgba(241,107,145,.32);
+}
+
+#page-title {
+    font-weight: 850;
+    text-shadow:
+        0 4px 20px rgba(168,85,247,.15);
+}
+
+
+/* VICE PHILOSOPHY AND RADAR */
+
+:root {
+    --sv-bg: #08070d;
+    --sv-panel: #14121d;
+    --sv-card: #191522;
+    --sv-border: #33283f;
+    --sv-blue: #c49af5;
+    --sv-text: #f5f2ff;
+    --sv-muted: #b0a5c0;
+    --sv-mint: #35dfa1;
+    --sv-red: #f16b91;
+}
+
+.quote-banner {
+    background: #14101c !important;
+    border: 1px solid #382343 !important;
+    box-shadow:
+        0 20px 40px -23px #ad35d5,
+        0 8px 18px #0005;
+}
+
+#sv-quote {
+    color: #ead7ff !important;
+    text-shadow: 0 5px 22px #a855f733;
+}
+
+#sv-quote-progress {
+    background: linear-gradient(
+        90deg, #7957ff, #bd59f7, #f455cb
+    ) !important;
+}
+
+.quote-banner div:has(> #sv-quote-progress) {
+    background: #30243e !important;
+}
+
+[data-quote] {
+    background: #24182f !important;
+    border: 1px solid #48305c !important;
+    color: #e8c5ff !important;
+    border-radius: 6px;
+}
+
+.sv-radar {
+    background: radial-gradient(
+        circle,
+        #221032 0%,
+        #100b19 55%,
+        transparent 73%
+    );
+}
+
+.sv-radar svg {
+    filter: drop-shadow(0 8px 16px #a855f722);
+}
+
+#refresh {
+    background: #39205c !important;
+    color: #f5eaff !important;
+    border-color: #67408b !important;
+    box-shadow: 0 10px 24px -10px #a855f7;
+}
+
+#refresh:hover {
+    background: #512b79 !important;
+}
+
+.sv-data-tile,
+.sv-coin-icon,
+.inspector-logo {
+    background: #21172e !important;
+    border-color: #453052 !important;
+}
+
+.period-control button:not(.active) {
+    background: #1c1528 !important;
+    border-color: #382948 !important;
+    color: #b9a4d0 !important;
+}
+
+.topbar {
+    border-color: #30243d !important;
+}
+
+
+/* VICE SIMPLIFIED NAVIGATION */
+
+.vice-tools {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #30243f;
+}
+
+.vice-tools summary {
+    cursor: pointer;
+    color: #a99abb;
+    font-size: 12px;
+    padding: 12px;
+    letter-spacing: .5px;
+}
+
+.vice-tools .nav-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-size: 12px;
+    text-decoration: none;
+    margin: 3px 0;
+}
+
+.vice-tools[open] summary {
+    color: #d4adff;
+}
+
+
+/* VICE UNIVERSAL SEARCH */
+
+#vice-search-results {
+    position: fixed;
+    z-index: 1000;
+    max-height: 380px;
+    overflow-y: auto;
+    padding: 8px;
+    background: #14111e;
+    border: 1px solid #503568;
+    border-radius: 12px;
+    box-shadow:
+        0 18px 40px -12px #a855f755,
+        0 10px 24px #0008;
+}
+
+#vice-search-results[hidden] {
+    display: none !important;
+}
+
+#vice-search-results button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 12px;
+    margin: 2px 0;
+    border-radius: 8px;
+    color: #f5f2ff;
+}
+
+#vice-search-results button:hover,
+#vice-search-results button.selected {
+    background: #302043 !important;
+    border-color: #69448c !important;
+}
+
+#vice-search-results strong,
+#vice-search-results small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+#vice-search-results small,
+#vice-search-results p {
+    color: #b0a5c0;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+
+/* SANCTION RESEARCH MODES */
+
+.vice-mode-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #100c19;
+    padding: 4px;
+    border: 1px solid #39294b;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.vice-mode-switch button {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #aa98be;
+    font-size: 11px;
+    border-radius: 7px;
+    padding: 8px 11px;
+}
+
+.vice-mode-switch button.active {
+    background: #39205c !important;
+    color: #f3ddff !important;
+    border-color: #68408e !important;
+}
+
+html:not([data-research-mode="advanced"]) .vice-technical {
+    display: none !important;
+}
+
+html[data-research-mode="advanced"] .vice-explanation {
+    display: none !important;
+}
+
+html:not([data-research-mode="advanced"]) .sv-compact-score {
+    display: none !important;
+}
+
+.vice-explanation {
+    color: #b0a5c0;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 7px;
+}
+
+.topbar {
+    flex-wrap: wrap;
+}
+
+
+/* INSPECTOR RESEARCH MODE */
+
+.vice-inspector-mode {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.vice-inspector-mode > span {
+    color: #b0a5c0;
+    font-size: 12px;
+}
+
+.vice-explanation {
+    padding-top: 8px;
+    border-top: 1px solid #30243e;
+}
+
+.inspector-value {
+    overflow-wrap: anywhere;
+}
+
+
+/* VICE QUICK INTELLIGENCE SNAPSHOT */
+
+.vice-snapshot {
+    background: #14101c;
+    border: 1px solid #453052;
+    border-radius: 13px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 18px 35px -22px #a855f7;
+}
+
+.vice-snapshot h3 {
+    margin: 8px 0 14px;
+}
+
+.vice-snapshot-chain {
+    color: #c9a4ff;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.vice-snapshot-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #292034;
+    font-size: 13px;
+}
+
+.vice-snapshot-row span {
+    color: #b0a5c0;
+}
+
+.vice-snapshot-row strong {
+    color: #f5f2ff;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.vice-snapshot h4 {
+    color: #c9a4ff;
+    margin: 18px 0 8px;
+}
+
+.vice-snapshot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.vice-snapshot-links a {
+    color: #dcc0ff;
+    background: #241831;
+    border: 1px solid #453052;
+    border-radius: 7px;
+    padding: 8px 12px;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+
+/* CUSTOM VICE NEON ICONS */
+
+.vice-neon-icon {
+    display: inline-block;
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+.vice-stat-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.vice-snapshot-row {
+    align-items: center;
+    padding: 7px 0;
+}
+
+.vice-snapshot-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.vice-snapshot-links .vice-neon-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.vice-snapshot-links a:hover {
+    border-color: #a855f7;
+    box-shadow: 0 5px 18px -8px #a855f7;
+}
+
+
+/* SANCTION RISK INTELLIGENCE */
+
+.vice-risk-block {
+    padding: 8px 0 12px;
+    border-bottom: 1px solid #30243e;
+}
+
+.vice-risk-block .vice-snapshot-row {
+    border-bottom: 0;
+}
+
+.vice-risk-status {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 36px;
+}
+
+.vice-risk-status.context {
+    color: #c49af5;
+}
+
+.vice-risk-status.warning {
+    color: #efb765;
+}
+
+.vice-risk-status.high {
+    color: #ff678d;
+    text-shadow: 0 0 12px #ff678d44;
+}
+
+.vice-risk-status.unknown {
+    color: #a99abb;
+}
+
+.vice-risk-explanation {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #b0a5c0;
+    margin: 5px 0 0 36px;
+}
+
+
+/* SANCTION RISK CONSEQUENCES */
+
+.vice-risk-impact {
+    margin: 10px 0 4px 36px;
+    padding: 10px 12px;
+    background: #1c1428;
+    border-left: 2px solid #a855f7;
+    border-radius: 0 7px 7px 0;
+}
+
+.vice-risk-impact span {
+    display: block;
+    color: #d8b4fe;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+}
+
+.vice-risk-impact p {
+    color: #bfb0d0;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 6px 0 0;
+}
+
+
+/* SANCTION INTERACTIVE CHART */
+
+.sv-inspector-history:has(.vice-interactive-chart) {
+    display: block !important;
+}
+
+.vice-interactive-chart {
+    background: #0b0812;
+    border: 1px solid #39294b;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.vice-chart-toolbar,
+.vice-timeframes {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.vice-timeframes {
+    flex: 1;
+}
+
+.vice-chart-toolbar button {
+    background: #1c1428;
+    border: 1px solid #39294b;
+    color: #d4b9ef;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
+.vice-chart-toolbar button.active {
+    background: #39205c !important;
+    border-color: #a855f7 !important;
+}
+
+.vice-chart-ohlc {
+    color: #b0a5c0;
+    font-family: monospace;
+    font-size: 11px;
+    line-height: 1.7;
+    padding: 12px 0;
+}
+
+.sv-inspector-history .vice-chart-svg {
+    width: 100%;
+    height: auto !important;
+    min-height: 260px;
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+}
+
+.vice-chart-status {
+    color: #c49af5;
+    font-size: 11px;
+    padding: 8px 0;
+}
+
+.vice-interactive-chart:fullscreen {
+    padding: 24px;
+    background: #08070d;
+    overflow: auto;
+}
+
+.vice-interactive-chart:fullscreen .vice-chart-svg {
+    max-height: 82vh;
+}
+
+
+/* SANCTION MARKET OBSERVATIONS */
+
+.vice-observed-price {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 12px;
+    padding: 14px;
+    background: #15101e;
+    border: 1px solid #352744;
+    border-radius: 9px;
+}
+
+.vice-observed-price > span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #a99abb;
+}
+
+.vice-observed-value {
+    color: #c49af5;
+    font-size: 23px;
+    font-variant-numeric: tabular-nums;
+}
+
+.vice-observed-price small {
+    font-size: 11px;
+    color: #9485aa;
+}
+
+.vice-observed-time[data-freshness="recent"] {
+    color: #35dfa1;
+}
+
+.vice-observed-time[data-freshness="delayed"] {
+    color: #efb765;
+}
+
+.vice-observed-time[data-freshness="stale"] {
+    color: #ff678d;
+}
+
+
+/* SANCTION VERIFIED MINT INTELLIGENCE */
+
+.vice-mint-board {
+    margin-bottom: 18px;
+}
+
+.vice-mint-status {
+    color: #c49af5;
+    font-size: 12px;
+}
+
+.vice-mint-card {
+    background: #14121d;
+    border: 1px solid #39294b;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 5px 25px #a855f70b;
+}
+
+.vice-mint-confirmed {
+    color: #35dfa1;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.vice-mint-name {
+    display: block;
+    color: #f5f2ff;
+    background: transparent;
+    border: 0;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+}
+
+.vice-mint-address {
+    font-family: monospace;
+    font-size: 10px;
+    color: #9485aa;
+    overflow-wrap: anywhere;
+    margin: 8px 0 12px;
+}
+
+.vice-mint-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #30253e;
+    font-size: 11px;
+}
+
+.vice-mint-row span {
+    color: #a99abb;
+}
+
+.vice-mint-row strong {
+    text-align: right;
+}
+
+.vice-mint-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.vice-mint-links a {
+    color: #c49af5;
+    font-size: 11px;
+}
+
+
+/* SANCTION PRIORITY CONCERNS */
+
+.vice-priority-concerns {
+    border: 1px solid #694052 !important;
+    background: #19121e !important;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    padding: 15px;
+}
+
+.vice-priority-concerns > h3 {
+    color: #ff829f !important;
+}
+
+.vice-priority-concerns .vice-risk-block {
+    margin-top: 10px;
+}
+
+
+/* SANCTION HORIZONTAL TOP PERFORMERS */
+
+#sv-home-body .home-main-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 18px;
+    align-items: start;
+}
+
+#sv-home-body .home-main-grid > .workspace-panel {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#sv-home-body .performer-list {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+#sv-home-body .performer-list > * {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#sv-home-body .performer-list .empty-state {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 1250px) {
+    #sv-home-body .performer-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    #sv-home-body .performer-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* SANCTION GLOBAL SEARCH */
+
+#vice-search-results {
+    z-index: 99999;
+    background: #14121d;
+    border: 1px solid #54346d;
+    border-radius: 12px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 8px;
+    box-shadow: 0 12px 40px #0009;
+    box-sizing: border-box;
+}
+
+#vice-search-results[hidden] {
+    display: none !important;
+}
+
+.vice-search-heading {
+    padding: 9px 10px;
+    color: #a99abb;
+    font-size: 11px;
+}
+
+#vice-search-results .vice-search-result {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    padding: 12px;
+    margin: 3px 0;
+    text-align: left;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #1c1528;
+    color: #f5f2ff;
+    cursor: pointer;
+}
+
+#vice-search-results .vice-search-result.active,
+#vice-search-results .vice-search-result:hover {
+    border-color: #a855f7;
+    background: #2b1c3d;
+}
+
+#vice-search-results .vice-search-result small {
+    color: #b0a5c0;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+
+/* SANCTION OWNER INTELLIGENCE */
+
+.vice-owner-intelligence {
+    background: #14121d;
+    border: 1px solid #39294b;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 14px 0;
+}
+
+.vice-owner-intelligence > h3 {
+    color: #c49af5;
+}
+
+.vice-owner-intelligence .vice-risk-block {
+    margin: 12px 0;
+}
+
+.vice-owner-intelligence .vice-snapshot-row {
+    padding: 9px 0;
+}
+
+
+/* SANCTION WALLET HISTORY */
+
+.vice-wallet-history {
+    background: #100d17;
+    border: 1px solid #39294b;
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 16px;
+}
+
+.vice-wallet-select,
+.vice-wallet-analyze {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    margin-top: 10px;
+    border-radius: 8px;
+    background: #1c1528;
+    border: 1px solid #54346d;
+    color: #e2cef7;
+}
+
+.vice-wallet-analyze:hover {
+    border-color: #a855f7;
+}
+
+.vice-wallet-analyze:disabled {
+    opacity: .5;
+}
+
+.vice-wallet-history-output:not(:empty) {
+    margin-top: 14px;
+    padding: 12px;
+    background: #191321;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.vice-wallet-age {
+    display: block;
+    font-size: 25px;
+    color: #c49af5;
+    margin: 8px 0;
+}
+
+
+/* SANCTION WALLET NETWORK */
+
+.vice-network-panel {
+    background: #14121d;
+    border: 1px solid #39294b;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 14px 0;
+}
+
+.vice-network-panel > h3 {
+    color: #c49af5;
+}
+
+.vice-network-output svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #0b0812;
+    border-radius: 10px;
+    margin-top: 14px;
+}
+
+.vice-network-stats {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.vice-network-stat {
+    padding: 12px;
+    background: #1c1528;
+    border-radius: 8px;
+}
+
+.vice-network-stat small {
+    color: #a99abb;
+    font-size: 11px;
+}
+
+.vice-network-stat strong {
+    display: block;
+    color: #c49af5;
+    font-size: 22px;
+    margin-top: 6px;
+}
+
+.vice-network-detail {
+    color: #c49af5;
+    overflow-wrap: anywhere;
+    font-family: monospace;
+    font-size: 11px;
+}
+
+.vice-network-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0;
+    font-size: 11px;
+    border-bottom: 1px solid #30253e;
+}
+
+
+/* SANCTION EARLY ACTIVITY INTELLIGENCE */
+
+.vice-early-panel[hidden] {
+    display: none !important;
+}
+
+.vice-early-panel {
+    background: #14121d;
+    border: 1px solid #39294b;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 14px 0;
+}
+
+.vice-early-panel > h3 {
+    color: #c49af5;
+}
+
+.vice-early-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.vice-early-tile {
+    padding: 14px;
+    background: #1c1528;
+    border-radius: 8px;
+}
+
+.vice-early-tile small {
+    color: #a99abb;
+    font-size: 11px;
+}
+
+.vice-early-tile strong {
+    display: block;
+    color: #c49af5;
+    font-size: 24px;
+    margin-top: 6px;
+}
+
+.vice-early-event {
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid #30253e;
+    font-size: 12px;
+}
+
+.vice-early-time {
+    color: #c49af5;
+}
+
+.vice-early-direction.received {
+    color: #35dfa1;
+}
+
+.vice-early-direction.sent {
+    color: #ff678d;
+}
+
+
+/* SANCTION AUTOMATED INTELLIGENCE SUMMARY */
+
+.vice-intelligence-summary {
+    background: #14121d;
+    border: 1px solid #54346d;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 14px 0;
+    box-shadow: 0 4px 24px #a855f710;
+}
+
+.vice-intelligence-summary > h3 {
+    color: #c49af5;
+    font-size: 19px;
+}
+
+.vice-summary-eyebrow {
+    font-size: 10px;
+    color: #a99abb;
+    letter-spacing: 1.4px;
+}
+
+.vice-summary-group {
+    padding: 13px;
+    margin: 12px 0;
+    border-radius: 8px;
+    background: #191321;
+}
+
+.vice-summary-group.concerns {
+    border-left: 3px solid #ff678d;
+}
+
+.vice-summary-group.concerns h4 {
+    color: #ff829f;
+}
+
+.vice-summary-group.positive {
+    border-left: 3px solid #35dfa1;
+}
+
+.vice-summary-group.positive h4 {
+    color: #35dfa1;
+}
+
+.vice-summary-group.unknown {
+    border-left: 3px solid #9485aa;
+}
+
+.vice-summary-group.unknown h4 {
+    color: #b0a5c0;
+}
+
+.vice-summary-group h4 {
+    margin: 0 0 12px;
+    font-size: 13px;
+}
+
+.vice-summary-finding {
+    margin: 10px 0;
+}
+
+.vice-summary-finding strong {
+    font-size: 12px;
+}
+
+.vice-summary-finding p {
+    font-size: 12px;
+    color: #b0a5c0;
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+
+/* SANCTION COMBINED RISK INTELLIGENCE */
+
+.vice-summary-group.combined {
+    background: #211722;
+    border-left: 3px solid #f455cb;
+}
+
+.vice-summary-group.combined h4 {
+    color: #f455cb;
+}
+
+.vice-summary-group.combined
+.vice-summary-finding {
+    padding: 10px 0;
+    border-bottom: 1px solid #39294b;
+}
+
+.vice-summary-group.combined
+.vice-summary-finding:last-child {
+    border-bottom: 0;
+}
+

@@ -1,0 +1,5 @@
+requests>=2.31
+flask>=3.0
+
+websockets>=14,<17
+gunicorn>=23.0

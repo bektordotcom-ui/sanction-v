@@ -1,0 +1,33 @@
+.env
+data/
+__pycache__/
+
+.env.*
+!.env.example
+.venv/
+venv/
+backend/.venv/
+.DS_Store
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+*.log
+sanction_*backup*/
+scanner_before_redesign/
+scanner-backup-*/
+
+# Historical backups
+*.pre-*
+*.backup
+*.bak
+*_backup.py
+*_before_*.py
+
+# Private credentials
+*.pem
+*.key
+*.sqlite
+*.sqlite3
+.env*
+!.env.example

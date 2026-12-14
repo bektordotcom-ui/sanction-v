@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/static/shared-data.js?v=115"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANCTION V | Intelligence Terminal</title>
+    <link rel="stylesheet" href="/static/victr.css">
+    <link rel="stylesheet" href="/static/inspector.css">
+<link rel="stylesheet" href="/static/workspace.css?v=63">
+<script defer src="/static/simple.js?v=63"></script>
+<script defer src="/static/classification.js?v=63"></script>
+<script defer src="/static/charts.js?v=116"></script>
+<script defer src="/static/research.js?v=63"></script>
+<script defer src="/static/scout.js?v=63"></script>
+<script defer src="/static/home.js?v=61"></script>
+<script defer src="/static/launch-stages.js?v=1"></script>
+<script defer src="/static/workspace.js?v=117"></script>
+<script defer src="/static/inspector.js?v=121"></script>
+<link rel="stylesheet" href="/static/token-art.css?v=1">
+<script defer src="/static/token-art.js?v=1"></script>
+<link rel="stylesheet" href="/static/launch-stages.css?v=1">
+<link rel="stylesheet" href="/static/vice.css?v=113">
+<link href="https://fonts.googleapis.com/css2?family=Neonderthaw&display=swap" rel="stylesheet">
+<script defer src="/static/launch-evidence.js?v=96"></script>
+<script defer src="/static/wallet-network.js?v=109"></script>
+<script defer src="/static/early-intelligence.js?v=111"></script>
+
+<script defer src="/static/intelligence-summary.js?v=121"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="logo sanction-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="svlogo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4e6ff"/><stop offset="1" stop-color="#9ce8c9"/></linearGradient></defs><path fill="url(#svlogo)" d="M5 9L23 13 33 40 45 10 59 5 35 59 26 54 11 20Z"/><path fill="#0d131d" d="M24 17L30 34 34 24 31 13Z"/></svg></div>
+            <div>
+                <h1 class="sanction-wordmark">SANCTION V<span>.</span></h1>
+                <small>INTELLIGENCE TERMINAL</small>
+            </div>
+        </div>
+
+        
+<div class="nav-label">DISCOVER</div>
+
+
+<nav id="navigation">
+
+    <button class="nav-item active" data-view="home">
+        ◈ Command Center
+    </button>
+
+    <button class="nav-item" data-view="launches">
+        ◎ Launch Radar
+    </button>
+
+    <button class="nav-item" data-view="markets">
+        ▥ Markets
+    </button>
+
+    <button class="nav-item" data-view="scout">
+        ◇ Narratives
+    </button>
+
+    <button class="nav-item" data-view="explorer">
+        ⌕ Token Inspector
+    </button>
+
+    <button class="nav-item" data-view="watchlist">
+        ☆ Watchlist
+    </button>
+
+    <details class="vice-tools" id="vice-tools">
+        <summary>Additional tools</summary>
+
+        <button class="nav-item" data-view="history">
+            ◷ Research History
+        </button>
+
+        <a class="nav-item" href="/history">
+            Market History
+        </a>
+
+        <a class="nav-item" href="/wallets">
+            Wallet Intelligence
+        </a>
+
+        <a class="nav-item" href="/evidence">
+            Evidence
+        </a>
+
+        <button class="nav-item" id="filter-toggle">
+            Filter Studio
+        </button>
+
+        <button class="nav-item" id="system-toggle">
+            System Monitor
+        </button>
+    </details>
+
+</nav>
+
+<div class="network">
+            <span class="status-dot"></span>
+            <div>
+                <strong>SOLANA</strong>
+                <small>Mainnet monitoring</small>
+            </div>
+        </div>
+
+        <div class="version">SANCTION V TERMINAL / V2.0</div>
+    </aside>
+
+    <main class="workspace">
+
+        <header class="topbar">
+            <div class="breadcrumb">Workspace / Intelligence</div>
+            <input id="q" type="search" placeholder="Search token or contract address..." aria-label="Search tokens">
+            
+<div class="vice-mode-switch" aria-label="Research mode">
+    <button type="button" data-research-mode-button="beginner">
+        Beginner
+    </button>
+    <button type="button" data-research-mode-button="advanced">
+        Advanced
+    </button>
+</div>
+<span id="status">Connecting...</span>
+        </header>
+
+        
+<section class="hero">
+    <div>
+        <div class="eyebrow" id="page-eyebrow">
+            SOLANA INTELLIGENCE SYSTEM
+        </div>
+        <h2 id="page-title">Home</h2>
+        <p id="page-description">
+            Your overview of the tracked Solana market.
+        </p>
+    </div>
+    <button id="refresh">↻ Refresh data</button>
+</section>
+
+<div id="page-content">
+    <div class="panel">
+        Loading SANCTION V workspace...
+    </div>
+</div>
+
+<footer>
+            SANCTION V INTELLIGENCE © 2026
+            <span>READ-ONLY ANALYTICS</span>
+        </footer>
+
+    </main>
+</div>
+
+<dialog id="filter-dialog">
+    <div class="panel-heading">
+        <h3>Filter Studio</h3>
+        <button data-close="filter-dialog">×</button>
+    </div>
+    <p>Customize your scanner criteria.</p>
+    <div id="fields"></div>
+    <button id="save">Save configuration</button>
+    <div id="msg" role="status"></div>
+</dialog>
+
+<dialog id="token-dialog">
+    <div class="panel-heading">
+        <h3>Token Inspector</h3>
+        <button data-close="token-dialog">×</button>
+    </div>
+    <div id="token-details"></div>
+</dialog>
+
+<dialog id="system-dialog">
+    <div class="panel-heading">
+        <h3>System Monitor</h3>
+        <button data-close="system-dialog">×</button>
+    </div>
+    <div id="system-details">Awaiting connection...</div>
+</dialog>
+
+<script defer src="/static/priority-radar.js?v=115"></script>
+<script src="/static/live-charts.js?v=91"></script>
+<script src="/static/vice-brand.js?v=65"></script>
+<script src="/static/research-mode.js?v=1"></script>
+<script src="/static/interactive-chart.js?v=86"></script>
+</body>
+</html>
+

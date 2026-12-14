@@ -1,0 +1,8 @@
+.sv-token-art { position:relative; display:inline-flex; width:28px; height:28px; flex:0 0 28px; vertical-align:middle; align-items:center; justify-content:center; margin-right:8px; overflow:hidden; border-radius:50%; border:1px solid rgba(157,199,233,.32); background:#203447; color:#c3dff3; font:600 10px/1 system-ui,sans-serif; box-sizing:border-box; transition:transform .18s ease,box-shadow .18s ease; }
+.sv-token-art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; border-radius:50%; }
+.sv-token-art img.sv-art-loaded { opacity:1; }
+.sv-token-art-fallback[hidden] { display:none; }
+[data-token]:hover .sv-token-art,[data-mint]:hover .sv-token-art { transform:scale(1.08); box-shadow:0 0 10px #79bce54d; }
+.sv-token-art-large { width:48px; height:48px; flex-basis:48px; font-size:16px; }
+.inspector-logo .sv-token-art-large { width:100%; height:100%; margin:0; border-radius:inherit; }
+@media(prefers-reduced-motion:reduce) { .sv-token-art { transition:none; } }
